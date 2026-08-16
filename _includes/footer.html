@@ -1,21 +1,21 @@
-
-<footer class="footer">
-  <div class="footer__copyright">
-    <div class="top">
-      <span> </span>
-    </div>
-    <div class="bottom">
-      <span>Atharv Gupta</span> 
-      <img class="emoji footer__logo" src="{{site.baseurl}}/img/logo.svg" alt="Atharv Gupta logo">
-      <span>2026</span>
-    </div>
+<footer class="footer" id="hi">
+  <div class="footer__invite">
+    <p class="footer__kicker">say hi</p>
+    <p class="footer__line">
+      Want to build something together, or just talk?
+      <a href="mailto:{{site.email}}?subject=Hey">Email me</a>,
+      find me on
+      <a href="https://www.linkedin.com/in/gupta-atharv/" target="_blank" rel="noopener">LinkedIn</a>,
+      or poke around
+      <a href="https://github.com/atharvgups" target="_blank" rel="noopener">GitHub</a>.
+    </p>
   </div>
-  <div class="footer__links">
-    {% for link in site.social %}
-    <a href="{{link.url}}" target="_blank" title="{{link.title}}">
-      <span class="text">{{link.title}}</span>
-      <img src="{{site.baseurl}}/img/social/{{link.title}}.svg" alt="{{link.title}}">
-    </a>
-    {% endfor %}
+  <div class="footer__bottom">
+    <span>Atharv Gupta · 2026</span>
+    <div class="footer__links">
+      {% for link in site.social %}
+      <a href="{{link.url}}" target="_blank" rel="noopener">{{link.title}}</a>
+      {% endfor %}
+    </div>
   </div>
 </footer>

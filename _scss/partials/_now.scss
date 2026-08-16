@@ -1,0 +1,13 @@
+.now {
+  .section__content p {
+    max-width: 36em;
+  }
+  &__updated {
+    font-family: $sans;
+    font-size: 0.78rem;
+    letter-spacing: 0.06em;
+    text-transform: lowercase;
+    color: var(--faint);
+    margin-top: 8px !important;
+  }
+}

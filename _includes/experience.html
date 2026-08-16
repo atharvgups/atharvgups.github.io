@@ -1,24 +1,23 @@
-<section class="section experience">
-  <div class="section__title"><span class="section__num">3</span>Experience</div>
+<section class="section path" id="path">
+  <div class="section__title">path</div>
   <div class="section__content">
     <div class="jobs">
       {% for job in site.data.experience %}
       <div class="job">
-        <div class="time-place">
+        <div class="job__time">{{ job.time }}</div>
+        <div class="job__body">
           <div class="job__company">
             {% if job.url and job.url != '' %}
-            <a href="{{job.url}}" target="_blank">{{job.company}}</a>
+            <a href="{{ job.url }}" target="_blank" rel="noopener">{{ job.company }}</a>
             {% else %}
-            {{job.company}}
+            {{ job.company }}
             {% endif %}
           </div>
-          <div class="job__time">{{job.time}}</div>
+          <div class="job__position">{{ job.position }}</div>
         </div>
-        <div class="job__position">{{job.position}}</div>
       </div>
       {% endfor %}
     </div>
-
-    <a href="{{site.resume}}" target="_blank" class="button">View resume</a>
+    <a href="{{ site.resume }}" target="_blank" rel="noopener" class="more-link">full resume</a>
   </div>
 </section>

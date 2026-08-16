@@ -1,0 +1,17 @@
+<nav class="rail" id="site-nav" aria-label="Site">
+  <a class="rail__brand" href="#main">Atharv</a>
+
+  <button class="rail__menu" type="button" aria-expanded="false" aria-controls="rail-links">
+    menu
+  </button>
+
+  <div class="rail__links" id="rail-links">
+    <a href="#about">about</a>
+    <a href="#now">now</a>
+    <a href="#work">work</a>
+    <a href="#path">path</a>
+    <a class="rail__hi" href="mailto:{{site.email}}?subject=Hey">say hi</a>
+  </div>
+
+  {% include switch.html %}
+</nav>

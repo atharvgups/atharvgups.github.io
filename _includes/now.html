@@ -1,0 +1,9 @@
+<section class="section now" id="now">
+  <div class="section__title">now</div>
+  <div class="section__content">
+    {% for line in site.data.now.lines %}
+    <p>{{ line }}</p>
+    {% endfor %}
+    <p class="now__updated">last updated {{ site.data.now.updated }}</p>
+  </div>
+</section>

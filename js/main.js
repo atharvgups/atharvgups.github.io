@@ -1,80 +1,61 @@
-$(function() {
+(function () {
   const root = document.documentElement;
   const input = document.getElementById('switch');
   const reduceMotion =
-    window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    window.matchMedia &&
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  function applyTheme() {
-    if (input.checked) {
-      root.classList.add('night');
-    } else {
-      root.classList.remove('night');
-    }
+  if (input) {
+    input.checked = root.classList.contains('night');
+    input.addEventListener('change', function () {
+      root.classList.toggle('night', input.checked);
+      try {
+        localStorage.setItem('theme', input.checked ? 'night' : 'light');
+      } catch (e) {}
+    });
   }
 
-  // Theme is applied before paint by an inline script in <head>; sync the toggle to it.
-  input.checked = root.classList.contains('night');
+  const menuBtn = document.querySelector('.rail__menu');
+  const links = document.getElementById('rail-links');
+  if (menuBtn && links) {
+    menuBtn.addEventListener('click', function () {
+      const open = menuBtn.getAttribute('aria-expanded') === 'true';
+      menuBtn.setAttribute('aria-expanded', String(!open));
+      document.body.classList.toggle('nav-open', !open);
+    });
+    links.querySelectorAll('a').forEach(function (a) {
+      a.addEventListener('click', function () {
+        menuBtn.setAttribute('aria-expanded', 'false');
+        document.body.classList.remove('nav-open');
+      });
+    });
+  }
 
-  input.addEventListener('change', function() {
-    applyTheme();
-    localStorage.setItem('theme', input.checked ? 'night' : 'light');
-  });
+  const ids = ['about', 'now', 'work', 'path'];
+  const sections = ids
+    .map(function (id) {
+      return document.getElementById(id);
+    })
+    .filter(Boolean);
+  const navLinks = document.querySelectorAll('.rail__links a[href^="#"]');
 
-  const introHeight = document.querySelector('.intro').offsetHeight;
-  const topButton = document.getElementById('top-button');
-  const $topButton = $('#top-button');
-
-  window.addEventListener(
-    'scroll',
-    function() {
-      if (window.scrollY > introHeight) {
-        $topButton.fadeIn();
-      } else {
-        $topButton.fadeOut();
+  function setActive() {
+    let current = null;
+    sections.forEach(function (section) {
+      if (section.getBoundingClientRect().top < window.innerHeight * 0.38) {
+        current = section.id;
       }
-    },
-    false
-  );
-
-  topButton.addEventListener('click', function() {
-    $('html, body').animate({ scrollTop: 0 }, 500);
-  });
-
-  const hand = document.querySelector('.emoji.wave-hand');
-
-  if (hand && !reduceMotion) {
-    function waveOnLoad() {
-      hand.classList.add('wave');
-      setTimeout(function() {
-        hand.classList.remove('wave');
-      }, 2000);
-    }
-
-    setTimeout(function() {
-      waveOnLoad();
-    }, 1000);
-
-    hand.addEventListener('mouseover', function() {
-      hand.classList.add('wave');
     });
-
-    hand.addEventListener('mouseout', function() {
-      hand.classList.remove('wave');
+    navLinks.forEach(function (a) {
+      const match = current && a.getAttribute('href') === '#' + current;
+      a.classList.toggle('is-active', Boolean(match));
     });
   }
 
-  if (!reduceMotion) {
-    window.sr = ScrollReveal({
-      reset: false,
-      duration: 600,
-      easing: 'cubic-bezier(.694,0,.335,1)',
-      scale: 1,
-      viewFactor: 0.3,
-    });
+  window.addEventListener('scroll', setActive, { passive: true });
+  setActive();
 
-    sr.reveal('.background');
-    sr.reveal('.skills');
-    sr.reveal('.experience', { viewFactor: 0.2 });
-    sr.reveal('.other-projects', { viewFactor: 0.05 });
+  if (reduceMotion) {
+    root.style.scrollBehavior = 'auto';
   }
-});
+})();

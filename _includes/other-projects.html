@@ -1,28 +1,22 @@
-<section class="section other-projects">
-  <div class="section__title"><span class="section__num">4</span>Projects</div>
+<section class="section work" id="work">
+  <div class="section__title">work</div>
   <div class="section__content">
-    <div class="projects-marquee">
-      <div class="marquee-col">
-        <div class="marquee-track marquee-track--up">
-          <div class="marquee-set">
-            {% for project in site.data.other-projects limit: 4 %}{% include project-card.html project=project %}{% endfor %}
-          </div>
-          <div class="marquee-set marquee-set--dup" aria-hidden="true">
-            {% for project in site.data.other-projects limit: 4 %}{% include project-card.html project=project %}{% endfor %}
-          </div>
-        </div>
-      </div>
-      <div class="marquee-col">
-        <div class="marquee-track marquee-track--down">
-          <div class="marquee-set">
-            {% for project in site.data.other-projects offset: 4 %}{% include project-card.html project=project %}{% endfor %}
-          </div>
-          <div class="marquee-set marquee-set--dup" aria-hidden="true">
-            {% for project in site.data.other-projects offset: 4 %}{% include project-card.html project=project %}{% endfor %}
-          </div>
-        </div>
-      </div>
+    <div class="pieces">
+      {% for project in site.data.other-projects %}
+        {% if project.featured %}
+          {% include project-card.html project=project featured=true %}
+        {% endif %}
+      {% endfor %}
     </div>
-    <a href="https://github.com/atharvgups" target="_blank" class="arrow-link projects__more">More on GitHub</a>
+
+    <div class="archive">
+      {% for project in site.data.other-projects %}
+        {% unless project.featured %}
+          {% include project-card.html project=project featured=false %}
+        {% endunless %}
+      {% endfor %}
+    </div>
+
+    <a href="https://github.com/atharvgups" target="_blank" rel="noopener" class="more-link">more on GitHub</a>
   </div>
 </section>

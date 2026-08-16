@@ -1,7 +1,7 @@
-@keyframes heroFadeUp {
+@keyframes heroIn {
   from {
     opacity: 0;
-    transform: translateY(14px);
+    transform: translateY(16px);
   }
   to {
     opacity: 1;
@@ -10,110 +10,60 @@
 }
 
 .intro {
-  padding: 118px 0 78px;
-  text-align: center;
+  padding: 108px 0 36px;
   @include tablet {
-    padding: 100px 0 66px;
+    padding: 92px 0 28px;
   }
   @include mobile {
-    padding: 84px 0 56px;
+    padding: 84px 0 24px;
   }
 
-  &__tagline {
+  &__eyebrow {
+    font-family: $sans;
+    font-size: 0.82rem;
+    letter-spacing: 0.12em;
+    text-transform: lowercase;
+    color: var(--muted);
+    margin: 0 0 18px;
+    animation: heroIn 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+
+  &__name {
     font-family: $display;
-    font-weight: 800;
-    animation: heroFadeUp 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
-    font-size: 2.85rem;
-    line-height: 1.1;
-    letter-spacing: -0.02em;
+    font-optical-sizing: auto;
+    font-weight: 600;
+    font-size: clamp(3.1rem, 8vw, 5.4rem);
+    line-height: 0.95;
+    letter-spacing: -0.045em;
     color: var(--heading);
-    margin: 0 auto 38px;
-    @include tablet {
-      font-size: 2.4rem;
-    }
-    @include phablet {
-      font-size: 2rem;
-    }
-    @include small-mobile {
-      font-size: 1.72rem;
-    }
-    .name {
-      color: var(--accent);
-    }
-    .emoji {
-      width: 0.78em;
-      height: 0.78em;
-      margin-left: 0.14em;
-      vertical-align: -0.08em;
-    }
+    margin: 0 0 22px;
+    animation: heroIn 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) 0.06s both;
   }
 
-  &__greeting {
-    display: block;
-    margin-bottom: 0.35em;
+  &__tag {
+    font-size: 1.28rem;
+    line-height: 1.45;
+    max-width: 34em;
+    margin: 0 0 28px;
+    color: var(--text);
+    animation: heroIn 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) 0.12s both;
+    @include mobile {
+      font-size: 1.1rem;
+    }
   }
 
   &__cta {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 26px;
-    flex-wrap: wrap;
-    animation: heroFadeUp 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) 0.12s both;
-  }
-
-  &__resume {
     font-family: $sans;
-    font-weight: 600;
-    color: var(--heading);
-    display: inline-flex;
-    align-items: center;
-    &:after {
-      @include transition;
-      content: '\2197';
-      margin-left: 6px;
-      color: var(--accent);
+    font-size: 0.98rem;
+    color: var(--muted);
+    margin: 0;
+    animation: heroIn 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) 0.18s both;
+    span {
+      margin: 0 8px;
+      opacity: 0.5;
     }
-    &:hover {
-      color: var(--accent);
-      &:after {
-        transform: translate(2px, -2px);
-      }
-    }
-  }
-
-  .wave-hand {
-    background-image: url('../img/emojis/wave.png');
-    cursor: pointer;
-    &.animated {
-      animation-duration: 1s;
-      animation-fill-mode: both;
-    }
-    &.wave {
-      animation-name: wave;
-    }
-    @keyframes wave {
-      from {
-        transform: none;
-      }
-      15% {
-        transform: translate3d(-20%, 0, 0) rotate3d(0, 0, 1, -10deg);
-      }
-      30% {
-        transform: translate3d(10%, 0, 0) rotate3d(0, 0, 1, 7deg);
-      }
-      45% {
-        transform: translate3d(-15%, 0, 0) rotate3d(0, 0, 1, -10deg);
-      }
-      60% {
-        transform: translate3d(10%, 0, 0) rotate3d(0, 0, 1, 5deg);
-      }
-      75% {
-        transform: translate3d(-5%, 0, 0) rotate3d(0, 0, 1, -2deg);
-      }
-      to {
-        transform: none;
-      }
+    a {
+      font-weight: 500;
     }
   }
 }
