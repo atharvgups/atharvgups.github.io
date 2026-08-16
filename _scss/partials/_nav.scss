@@ -73,11 +73,9 @@
     align-items: center;
     gap: 18px;
     padding: 18px 32px 8px;
-    background: linear-gradient(
-      to bottom,
-      var(--bg) 70%,
-      transparent
-    );
+    background: color-mix(in srgb, var(--bg) 86%, transparent);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
 
     &__menu {
       display: inline-flex;
