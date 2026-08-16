@@ -1,40 +1,17 @@
-<section class="section skills">
-  <div class="section__title"><span class="section__num">2</span>Skills</div>
+<section class="section tools" id="tools">
+  <div class="section__title">tools</div>
   <div class="section__content">
-    <!-- <p>I’ve picked up quite a few skills during the course of my three co-ops, and aim to improve these skills everyday. Here are a few of the technologies that I have experience with:</p> -->
-    <div class="skillz">
-      <div class="skillz__category">
-        <div class="skillz__category__label">Languages</div>
-        <ul>
-          {% for language in site.data.skills.languages %}
-          <li class="skillz__category__item">{{language.item}}</li>
-          {% endfor %}
-        </ul>
-      </div>
-      <div class="skillz__category">
-        <div class="skillz__category__label">AI / ML</div>
-        <ul>
-          {% for thing in site.data.skills.ml %}
-          <li class="skillz__category__item">{{thing.item}}</li>
-          {% endfor %}
-        </ul>
-      </div>
-      <div class="skillz__category">
-        <div class="skillz__category__label">Tools</div>
-        <ul>
-          {% for tool in site.data.skills.tools %}
-          <li class="skillz__category__item">{{tool.item}}</li>
-          {% endfor %}
-        </ul>
-      </div>
-      <div class="skillz__category">
-        <div class="skillz__category__label">Strengths</div>
-        <ul>
-          {% for thing in site.data.skills.strengths %}
-          <li class="skillz__category__item">{{thing.item}}</li>
-          {% endfor %}
-        </ul>
-      </div>
+    <div class="tools__block">
+      <span class="tools__label">Languages</span>
+      <p>{% for language in site.data.skills.languages %}{{ language.item }}{% unless forloop.last %} · {% endunless %}{% endfor %}</p>
+    </div>
+    <div class="tools__block">
+      <span class="tools__label">AI / ML</span>
+      <p>{% for thing in site.data.skills.ml %}{{ thing.item }}{% unless forloop.last %} · {% endunless %}{% endfor %}</p>
+    </div>
+    <div class="tools__block">
+      <span class="tools__label">Making</span>
+      <p>{% for tool in site.data.skills.tools %}{{ tool.item }}{% unless forloop.last %} · {% endunless %}{% endfor %}</p>
     </div>
   </div>
 </section>

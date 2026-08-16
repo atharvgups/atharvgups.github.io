@@ -1,133 +1,86 @@
-.other-projects {
-  .projects-marquee {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 22px;
-    height: 560px;
-    overflow: hidden;
-    -webkit-mask-image: linear-gradient(to bottom, transparent, #000 7%, #000 93%, transparent);
-    mask-image: linear-gradient(to bottom, transparent, #000 7%, #000 93%, transparent);
-  }
-  .marquee-col {
-    overflow: hidden;
-    &:hover .marquee-track {
-      animation-play-state: paused;
-    }
-  }
-  .marquee-track {
-    will-change: transform;
-    &--up {
-      animation: marquee-up 42s linear infinite;
-    }
-    &--down {
-      animation: marquee-down 52s linear infinite;
-    }
-  }
-  .marquee-set {
+.work {
+  .pieces {
     display: flex;
     flex-direction: column;
-    gap: 22px;
-    padding-bottom: 22px;
+    gap: 36px;
+    margin-bottom: 48px;
   }
+}
 
-  @keyframes marquee-up {
-    from {
-      transform: translateY(0);
-    }
-    to {
-      transform: translateY(-50%);
+.piece {
+  padding-bottom: 8px;
+  &__kicker {
+    font-family: $sans;
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: lowercase;
+    color: var(--accent);
+    margin: 0 0 8px;
+  }
+  &__name {
+    font-family: $display;
+    font-size: clamp(1.7rem, 3vw, 2.25rem);
+    font-weight: 600;
+    letter-spacing: -0.03em;
+    margin: 0 0 12px;
+    a {
+      box-shadow: none;
+      &:hover {
+        color: var(--accent);
+      }
     }
   }
-  @keyframes marquee-down {
-    from {
-      transform: translateY(-50%);
-    }
-    to {
-      transform: translateY(0);
-    }
+  &__desc {
+    font-size: 1.05rem;
+    max-width: 38em;
+    margin: 0 0 14px;
   }
-
-  .projects__more {
-    display: inline-flex;
-    margin-top: 26px;
-    font-size: 1.02rem;
-  }
-
-  .project {
+  &__used {
     display: flex;
-    flex-direction: column;
-    padding: 26px;
-    border: 1px solid var(--card-border);
-    border-radius: 18px;
-    background: var(--bg-soft);
-    box-shadow: var(--shadow-soft);
+    flex-wrap: wrap;
+    gap: 8px 14px;
+    span {
+      font-family: $sans;
+      font-size: 0.78rem;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+    }
+  }
+}
+
+.archive {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--hair);
+  &__row {
+    padding: 18px 0;
+    border-bottom: 1px solid var(--hair);
     @include transition;
     &:hover {
-      transform: translateY(-5px);
-      box-shadow: var(--shadow);
+      background: color-mix(in srgb, var(--paper) 55%, transparent);
+      margin: 0 -12px;
+      padding-left: 12px;
+      padding-right: 12px;
     }
-    &__name {
-      margin-bottom: 10px;
-      font-family: $sans;
-      font-weight: 600;
-      font-size: 1.15rem;
-      letter-spacing: -0.01em;
-      color: var(--heading);
-      a {
-        font-weight: 600;
-        color: var(--heading);
-      }
-    }
-    p {
-      font-size: 0.95rem;
-      color: var(--text);
-      line-height: 1.55;
-      margin: 0 0 18px;
-    }
-    &__used {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 7px;
-      margin-top: auto;
-      &__item {
-        display: inline-block;
-        font-family: $sans;
-        font-size: 0.72rem;
-        font-weight: 600;
-        letter-spacing: 0.02em;
-        padding: 4px 11px;
-        border-radius: 100px;
+  }
+  &__name {
+    font-family: $display;
+    font-size: 1.2rem;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    margin-bottom: 4px;
+    a {
+      box-shadow: none;
+      &:hover {
         color: var(--accent);
-        background: var(--accent-soft);
       }
     }
   }
-
-  // Static fallback: small screens and reduced motion get a plain stacked list
-  @mixin marquee-static {
-    .projects-marquee {
-      display: block;
-      height: auto;
-      overflow: visible;
-      -webkit-mask-image: none;
-      mask-image: none;
-    }
-    .marquee-track {
-      animation: none !important;
-      transform: none !important;
-    }
-    .marquee-set {
-      padding-bottom: 0;
-      margin-bottom: 22px;
-      &--dup {
-        display: none;
-      }
-    }
-  }
-  @include phablet {
-    @include marquee-static;
-  }
-  @media (prefers-reduced-motion: reduce) {
-    @include marquee-static;
+  &__desc {
+    margin: 0;
+    font-size: 0.95rem;
+    color: var(--muted);
+    max-width: 40em;
   }
 }
