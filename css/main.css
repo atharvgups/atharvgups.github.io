@@ -230,6 +230,7 @@ button {
 .section__content p {
   margin-top: 0;
   margin-bottom: 1.15em;
+  max-width: 38em;
 }
 .section__content p:last-child {
   margin-bottom: 0;
@@ -370,7 +371,10 @@ button {
   padding: 22px 0 18px;
   margin: 0 -4px;
   background: var(--bg);
-  transition: background-color 0.35s ease;
+  transition: background-color 0.35s ease, box-shadow 0.35s ease;
+}
+.mast.is-stuck {
+  box-shadow: 0 1px 0 var(--border);
 }
 @media screen and (max-width: 480px) {
   .mast {
@@ -400,7 +404,7 @@ button {
 .mast__nav a {
   color: var(--muted);
 }
-.mast__nav a:hover, .mast__nav a:focus-visible {
+.mast__nav a:hover, .mast__nav a:focus-visible, .mast__nav a.is-current {
   color: var(--heading);
 }
 @media screen and (max-width: 480px) {
@@ -451,22 +455,23 @@ button {
 }
 .intro__name {
   font-family: "Instrument Serif", "Iowan Old Style", Georgia, serif;
+  font-style: italic;
   font-weight: 400;
   font-size: clamp(3.4rem, 11vw, 6.4rem);
   line-height: 0.92;
   letter-spacing: -0.045em;
   color: var(--heading);
-  margin: 0 0 28px;
+  margin: 0 0 22px;
   animation: heroFade 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 @media screen and (max-width: 480px) {
   .intro__name {
-    margin-bottom: 20px;
+    margin-bottom: 16px;
   }
 }
 .intro__lede {
   max-width: 28em;
-  margin: 0 0 36px;
+  margin: 0 0 10px;
   font-size: 1.18rem;
   line-height: 1.45;
   color: var(--text);
@@ -475,6 +480,19 @@ button {
 @media screen and (max-width: 480px) {
   .intro__lede {
     font-size: 1.05rem;
+  }
+}
+.intro__now {
+  margin: 0 0 36px;
+  font-family: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+  animation: heroFade 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.12s both;
+}
+@media screen and (max-width: 480px) {
+  .intro__now {
     margin-bottom: 28px;
   }
 }
@@ -507,6 +525,7 @@ button {
 @media (prefers-reduced-motion: reduce) {
   .intro__name,
   .intro__lede,
+  .intro__now,
   .intro__cta {
     animation: none;
   }

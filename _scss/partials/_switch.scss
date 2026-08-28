@@ -8,7 +8,10 @@
   padding: 22px 0 18px;
   margin: 0 -4px;
   background: var(--bg);
-  transition: background-color 0.35s ease;
+  transition: background-color 0.35s ease, box-shadow 0.35s ease;
+  &.is-stuck {
+    box-shadow: 0 1px 0 var(--border);
+  }
   @include mobile {
     flex-wrap: wrap;
     gap: 10px 20px;
@@ -37,7 +40,8 @@
     a {
       color: var(--muted);
       &:hover,
-      &:focus-visible {
+      &:focus-visible,
+      &.is-current {
         color: var(--heading);
       }
     }

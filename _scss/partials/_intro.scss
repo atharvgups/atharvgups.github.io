@@ -20,27 +20,40 @@
 
   &__name {
     font-family: $display;
+    font-style: italic;
     font-weight: 400;
     font-size: clamp(3.4rem, 11vw, 6.4rem);
     line-height: 0.92;
     letter-spacing: -0.045em;
     color: var(--heading);
-    margin: 0 0 28px;
+    margin: 0 0 22px;
     animation: heroFade 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
     @include mobile {
-      margin-bottom: 20px;
+      margin-bottom: 16px;
     }
   }
 
   &__lede {
     max-width: 28em;
-    margin: 0 0 36px;
+    margin: 0 0 10px;
     font-size: 1.18rem;
     line-height: 1.45;
     color: var(--text);
     animation: heroFade 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.08s both;
     @include mobile {
       font-size: 1.05rem;
+    }
+  }
+
+  &__now {
+    margin: 0 0 36px;
+    font-family: $mono;
+    font-size: 0.72rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    animation: heroFade 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.12s both;
+    @include mobile {
       margin-bottom: 28px;
     }
   }
@@ -77,6 +90,7 @@
 @media (prefers-reduced-motion: reduce) {
   .intro__name,
   .intro__lede,
+  .intro__now,
   .intro__cta {
     animation: none;
   }
