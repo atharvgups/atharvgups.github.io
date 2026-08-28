@@ -1,63 +1,57 @@
 .experience {
   .jobs {
-    position: relative;
-    margin: 6px 0 36px 6px;
-    padding-left: 30px;
-    border-left: 2px solid var(--border);
+    display: flex;
+    flex-direction: column;
   }
+
   .job {
-    position: relative;
-    padding: 0 0 28px;
-    &:last-child {
-      padding-bottom: 0;
+    display: grid;
+    grid-template-columns: 148px minmax(0, 1fr);
+    gap: 8px 28px;
+    align-items: baseline;
+    padding: 18px 0;
+    border-top: 1px solid var(--border);
+    &:last-of-type {
+      border-bottom: 1px solid var(--border);
     }
-    &:before {
-      content: '';
-      position: absolute;
-      left: -38px;
-      top: 6px;
-      width: 14px;
-      height: 14px;
-      border-radius: 50%;
-      background: var(--accent);
-      border: 2px solid var(--bg);
+    @include phablet {
+      grid-template-columns: 1fr;
+      gap: 4px;
+      padding: 16px 0;
     }
-    .time-place {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      @include mobile {
-        display: block;
-      }
+
+    &__time {
+      font-family: $mono;
+      font-size: 0.72rem;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      white-space: nowrap;
     }
+
     &__company {
-      font-family: $sans;
-      font-weight: 600;
-      font-size: 1.15rem;
-      letter-spacing: -0.01em;
+      font-family: $display;
+      font-weight: 400;
+      font-size: 1.35rem;
+      letter-spacing: -0.03em;
+      line-height: 1.2;
       color: var(--heading);
-      a:hover {
+      a:hover,
+      a:focus-visible {
         color: var(--accent);
       }
     }
-    &__time {
-      font-family: $sans;
-      font-size: 0.82rem;
-      font-weight: 500;
+
+    &__position {
+      grid-column: 2;
       color: var(--muted);
-      background: var(--bg-soft);
-      border: 1px solid var(--card-border);
-      border-radius: 100px;
-      padding: 3px 12px;
-      white-space: nowrap;
-      @include mobile {
-        display: inline-block;
-        margin-top: 4px;
+      font-size: 0.95rem;
+      @include phablet {
+        grid-column: 1;
       }
     }
-    &__position {
-      color: var(--muted);
-      font-size: 0.98rem;
-    }
+  }
+
+  .button {
+    margin-top: 32px;
   }
 }

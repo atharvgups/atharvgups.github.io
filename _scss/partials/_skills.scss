@@ -1,46 +1,45 @@
 .skills {
   .skillz {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 18px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 36px 48px;
     @include phablet {
       grid-template-columns: 1fr;
+      gap: 28px;
     }
     &__category {
-      padding: 22px 24px;
-      background: var(--bg-soft);
-      border: 1px solid var(--card-border);
-      border-radius: 18px;
-      box-shadow: var(--shadow-soft);
-      @include transition;
-      &:hover {
-        transform: translateY(-3px);
-        box-shadow: var(--shadow);
-      }
+      padding: 0;
+      background: none;
+      border: 0;
+      border-radius: 0;
+      box-shadow: none;
       &__label {
-        font-family: $sans;
+        font-family: $mono;
         font-size: 0.72rem;
-        font-weight: 600;
-        letter-spacing: 0.1em;
+        font-weight: 400;
+        letter-spacing: 0.14em;
         text-transform: uppercase;
         color: var(--muted);
-        margin-bottom: 14px;
+        margin-bottom: 10px;
       }
       ul {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 8px;
+        display: block;
       }
       &__item {
+        display: inline;
         margin: 0;
         font-family: $sans;
-        font-size: 0.85rem;
-        font-weight: 600;
-        letter-spacing: 0.01em;
-        padding: 6px 13px;
-        border-radius: 100px;
-        color: var(--accent);
-        background: var(--accent-soft);
+        font-size: 0.98rem;
+        font-weight: 400;
+        letter-spacing: 0;
+        padding: 0;
+        border-radius: 0;
+        color: var(--heading);
+        background: none;
+        &:not(:last-child):after {
+          content: ', ';
+          color: var(--muted);
+        }
       }
     }
   }

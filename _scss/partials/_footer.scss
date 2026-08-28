@@ -1,13 +1,15 @@
 .footer {
-  padding: 38px 0 54px;
-  border-top: 1px solid var(--border);
+  padding: 88px 0 28px;
+  margin-top: 40px;
   display: flex;
   justify-content: space-between;
-  align-items: center;
+  align-items: baseline;
   gap: 24px;
   @include weird-medium {
     flex-direction: column;
-    text-align: center;
+    align-items: flex-start;
+    gap: 16px;
+    padding-top: 64px;
   }
   &__copyright {
     font-family: $sans;
@@ -16,37 +18,35 @@
     .top {
       display: none;
     }
+    .bottom {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
     .bottom span:first-child {
-      font-weight: 600;
       color: var(--heading);
     }
     .emoji {
-      width: 18px;
-      height: 18px;
-      margin: 0 5px;
-      vertical-align: text-bottom;
-      transition: transform 0.9s cubic-bezier(0.45, 0.05, 0.35, 1.08);
-      &:hover {
-        transform: rotate(360deg);
-      }
+      width: 14px;
+      height: 14px;
+      margin: 0;
+      vertical-align: middle;
+      opacity: 0.85;
     }
   }
   &__links {
     display: flex;
     flex-wrap: wrap;
-    gap: 20px;
-    @include weird-medium {
-      justify-content: center;
-    }
+    gap: 18px;
     a {
-      font-family: $display;
-      font-size: 0.8rem;
-      font-weight: 600;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
+      font-family: $sans;
+      font-size: 0.88rem;
+      font-weight: 400;
+      letter-spacing: 0;
+      text-transform: none;
       color: var(--muted);
       &:hover,
-      &:focus {
+      &:focus-visible {
         color: var(--accent);
       }
       .text {
