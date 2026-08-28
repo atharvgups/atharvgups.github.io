@@ -1,80 +1,69 @@
-$(function() {
-  const root = document.documentElement;
-  const input = document.getElementById('switch');
-  const reduceMotion =
+document.addEventListener('DOMContentLoaded', function() {
+  var root = document.documentElement;
+  var toggle = document.getElementById('theme-toggle');
+  var reduceMotion =
     window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  function applyTheme() {
-    if (input.checked) {
-      root.classList.add('night');
-    } else {
-      root.classList.remove('night');
-    }
+  function syncToggle() {
+    if (!toggle) return;
+    var night = root.classList.contains('night');
+    toggle.setAttribute('aria-pressed', night ? 'true' : 'false');
+    toggle.setAttribute('aria-label', night ? 'Switch to light theme' : 'Switch to dark theme');
+    toggle.textContent = night ? 'Day' : 'Night';
   }
 
-  // Theme is applied before paint by an inline script in <head>; sync the toggle to it.
-  input.checked = root.classList.contains('night');
+  if (toggle) {
+    syncToggle();
+    toggle.addEventListener('click', function() {
+      root.classList.toggle('night');
+      try {
+        localStorage.setItem('theme', root.classList.contains('night') ? 'night' : 'light');
+      } catch (e) {}
+      syncToggle();
+    });
+  }
 
-  input.addEventListener('change', function() {
-    applyTheme();
-    localStorage.setItem('theme', input.checked ? 'night' : 'light');
-  });
+  var intro = document.querySelector('.intro');
+  var topButton = document.getElementById('top-button');
 
-  const introHeight = document.querySelector('.intro').offsetHeight;
-  const topButton = document.getElementById('top-button');
-  const $topButton = $('#top-button');
-
-  window.addEventListener(
-    'scroll',
-    function() {
-      if (window.scrollY > introHeight) {
-        $topButton.fadeIn();
+  if (intro && topButton) {
+    var onScroll = function() {
+      if (window.scrollY > intro.offsetHeight) {
+        topButton.classList.add('is-visible');
       } else {
-        $topButton.fadeOut();
+        topButton.classList.remove('is-visible');
       }
+    };
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    topButton.addEventListener('click', function() {
+      window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
+    });
+  }
+
+  var reveals = document.querySelectorAll('.reveal');
+  if (!reveals.length) return;
+
+  if (reduceMotion || !('IntersectionObserver' in window)) {
+    Array.prototype.forEach.call(reveals, function(el) {
+      el.classList.add('is-in');
+    });
+    return;
+  }
+
+  var io = new IntersectionObserver(
+    function(entries) {
+      entries.forEach(function(entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-in');
+          io.unobserve(entry.target);
+        }
+      });
     },
-    false
+    { threshold: 0.12, rootMargin: '0px 0px -8% 0px' }
   );
 
-  topButton.addEventListener('click', function() {
-    $('html, body').animate({ scrollTop: 0 }, 500);
+  Array.prototype.forEach.call(reveals, function(el) {
+    io.observe(el);
   });
-
-  const hand = document.querySelector('.emoji.wave-hand');
-
-  if (hand && !reduceMotion) {
-    function waveOnLoad() {
-      hand.classList.add('wave');
-      setTimeout(function() {
-        hand.classList.remove('wave');
-      }, 2000);
-    }
-
-    setTimeout(function() {
-      waveOnLoad();
-    }, 1000);
-
-    hand.addEventListener('mouseover', function() {
-      hand.classList.add('wave');
-    });
-
-    hand.addEventListener('mouseout', function() {
-      hand.classList.remove('wave');
-    });
-  }
-
-  if (!reduceMotion) {
-    window.sr = ScrollReveal({
-      reset: false,
-      duration: 600,
-      easing: 'cubic-bezier(.694,0,.335,1)',
-      scale: 1,
-      viewFactor: 0.3,
-    });
-
-    sr.reveal('.background');
-    sr.reveal('.skills');
-    sr.reveal('.experience', { viewFactor: 0.2 });
-    sr.reveal('.other-projects', { viewFactor: 0.05 });
-  }
 });

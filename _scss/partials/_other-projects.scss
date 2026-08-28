@@ -1,133 +1,72 @@
 .other-projects {
-  .projects-marquee {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 22px;
-    height: 560px;
-    overflow: hidden;
-    -webkit-mask-image: linear-gradient(to bottom, transparent, #000 7%, #000 93%, transparent);
-    mask-image: linear-gradient(to bottom, transparent, #000 7%, #000 93%, transparent);
-  }
-  .marquee-col {
-    overflow: hidden;
-    &:hover .marquee-track {
-      animation-play-state: paused;
-    }
-  }
-  .marquee-track {
-    will-change: transform;
-    &--up {
-      animation: marquee-up 42s linear infinite;
-    }
-    &--down {
-      animation: marquee-down 52s linear infinite;
-    }
-  }
-  .marquee-set {
+  .projects {
     display: flex;
     flex-direction: column;
-    gap: 22px;
-    padding-bottom: 22px;
-  }
-
-  @keyframes marquee-up {
-    from {
-      transform: translateY(0);
-    }
-    to {
-      transform: translateY(-50%);
-    }
-  }
-  @keyframes marquee-down {
-    from {
-      transform: translateY(-50%);
-    }
-    to {
-      transform: translateY(0);
-    }
   }
 
   .projects__more {
     display: inline-flex;
-    margin-top: 26px;
-    font-size: 1.02rem;
+    margin-top: 36px;
+    font-size: 0.95rem;
   }
 
   .project {
-    display: flex;
-    flex-direction: column;
-    padding: 26px;
-    border: 1px solid var(--card-border);
-    border-radius: 18px;
-    background: var(--bg-soft);
-    box-shadow: var(--shadow-soft);
-    @include transition;
-    &:hover {
-      transform: translateY(-5px);
-      box-shadow: var(--shadow);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+    padding: 28px 0;
+    border-top: 1px solid var(--border);
+    &:last-of-type {
+      border-bottom: 1px solid var(--border);
+    }
+    @include mobile {
+      padding: 22px 0;
     }
     &__name {
-      margin-bottom: 10px;
-      font-family: $sans;
-      font-weight: 600;
-      font-size: 1.15rem;
-      letter-spacing: -0.01em;
+      margin: 0;
+      font-family: $display;
+      font-weight: 400;
+      font-size: 1.7rem;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
       color: var(--heading);
+      @include mobile {
+        font-size: 1.4rem;
+      }
       a {
-        font-weight: 600;
         color: var(--heading);
+        &:hover,
+        &:focus-visible {
+          color: var(--accent);
+        }
       }
     }
     p {
-      font-size: 0.95rem;
+      font-size: 1rem;
       color: var(--text);
       line-height: 1.55;
-      margin: 0 0 18px;
+      margin: 0;
+      max-width: 42em;
     }
     &__used {
       display: flex;
       flex-wrap: wrap;
-      gap: 7px;
-      margin-top: auto;
+      gap: 0;
+      margin-top: 4px;
+      color: var(--muted);
+      font-family: $mono;
+      font-size: 0.72rem;
+      letter-spacing: 0.04em;
       &__item {
-        display: inline-block;
-        font-family: $sans;
-        font-size: 0.72rem;
-        font-weight: 600;
-        letter-spacing: 0.02em;
-        padding: 4px 11px;
-        border-radius: 100px;
-        color: var(--accent);
-        background: var(--accent-soft);
+        display: inline;
+        padding: 0;
+        border-radius: 0;
+        color: var(--muted);
+        background: none;
+        &:not(:last-child):after {
+          content: ' · ';
+        }
       }
     }
-  }
-
-  // Static fallback: small screens and reduced motion get a plain stacked list
-  @mixin marquee-static {
-    .projects-marquee {
-      display: block;
-      height: auto;
-      overflow: visible;
-      -webkit-mask-image: none;
-      mask-image: none;
-    }
-    .marquee-track {
-      animation: none !important;
-      transform: none !important;
-    }
-    .marquee-set {
-      padding-bottom: 0;
-      margin-bottom: 22px;
-      &--dup {
-        display: none;
-      }
-    }
-  }
-  @include phablet {
-    @include marquee-static;
-  }
-  @media (prefers-reduced-motion: reduce) {
-    @include marquee-static;
   }
 }
